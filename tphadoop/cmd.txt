@@ -1,0 +1,236 @@
+je commcçer progressuvement pour bien comprendre ce dataset:
+DataFrame[  VendorID: bigint, 
+            tpep_pickup_datetime: timestamp, 
+            tpep_dropoff_datetime: timestamp, 
+            passenger_count: double, 
+            trip_distance: double, 
+            RatecodeID: double, 
+            store_and_fwd_flag: string, 
+            PULocationID: bigint, 
+            DOLocationID: bigint, 
+            payment_type: bigint, 
+            fare_amount: double, 
+            extra: double, 
+            mta_tax: double, 
+            tip_amount: double, 
+            tolls_amount: double, 
+            improvement_surcharge: double, 
+            total_amount: double, 
+            congestion_surcharge: double, 
+            airport_fee: double]
+1. Afficher les 5 premières lignes du DataFrame pour avoir un aperçu des données :
+df.show(5, truncate=False) # Affiche les 5 premières lignes sans tronquer les colonnes pour une meilleure lisibilité.
+2. Afficher les 5 premières lignes du DataFrame en mode horizontal pour une meilleure lisibilité des colonnes :
+df.show(5, horizontal=True)
+3. Afficher les 5 premières lignes du DataFrame en mode vertical pour une meilleure lisibilité des colonnes :
+df.show(5, vertical=True)
+4. Afficher les 5 premières lignes du DataFrame en mode vertical sans tronquer les colonnes :
+df.show(5, vertical=True, truncate=False)
+5. Afficher les 5 premières lignes du DataFrame en mode vertical sans tronquer les colonnes et en affichant toutes les lignes :
+df.show(5, vertical=True, truncate=False, full=True)
+6. Afficher le schema du DataFrame :
+df.printSchema()
+7. Afficher le type de chaque colonne du DataFrame :
+df.dtypes
+8. Afficher le nombre de lignes et de colonnes du DataFrame :
+df.count()
+df.columns
+9. Afficher le nombre de lignes et de colonnes du DataFrame :
+df.count()
+df.columns
+10. Afficher les statistiques descriptives pour les colonnes numériques du DataFrame :
+df.describe().show()
+11. Afficher les statistiques descriptives pour les colonnes numériques du DataFrame :
+df.describe().show()
+
+je veux voir les types de paiement les plus fréquents dans ce dataset :
+df.groupBy("payment_type").count().show()
+
+je veux voir les types de paiement:
+df.select("payment_type").distinct().show()
+
+et les Code tarifaires les plus fréquents :
+df.groupBy("RatecodeID").count().show()
+Code tarifaire:
+df.select("RatecodeID").distinct().show()
+
+et les ID du fournisseur:
+df.select("VendorID").distinct().show()
+ID du fournisseur les plus fréquents :
+df.groupBy("VendorID").count().show()
+
+et Suppléments (nuit/pointe) et taxe fixe MTA:
+df.groupBy("extra", "mta_tax").count().show()
+
+et Taxe pour les zones denses de Manhattan:
+df.groupBy("congestion_surcharge").count().show()
+et Supplément pour les trajets vers les aéroports:
+df.groupBy("airport_fee").count().show()
+
+et Montant total des péages
+df.groupBy("tolls_amount").count().show()
+
+et Supplément pour les trajets vers les aéroports:
+df.groupBy("airport_fee").count().show()
+
+et Prix de la course basé sur le temps et la distance
+df.groupBy("fare_amount").count().show()
+et Supplément pour les trajets vers les aéroports:
+df.groupBy("fare_amount").count().show()    
+
+Nombre de passagers (souvent saisi manuellement)
+df.groupBy("passenger_count").count().show()
+
+et Supplément pour les trajets vers les aéroports:
+df.groupBy("passenger_count").count().show()
+
+et Supplément pour les trajets vers les aéroports:
+
+le EDA (Exploratory Data Analysis) est une étape cruciale pour comprendre les données avant de procéder à des analyses plus complexes. Voici quelques étapes que vous pouvez suivre pour effectuer un EDA efficace sur votre dataset de trajets de taxi à New York :    
+1. Compréhension du dataset :
+   - Affichez les premières lignes du DataFrame pour avoir un aperçu des données.
+   correction: df.show(5, truncate=False) # Affiche les 5 premières lignes sans tronquer les colonnes pour une meilleure lisibilité.
+   - Affichez les types de données de chaque colonne pour comprendre la structure du DataFrame
+   correction: df.printSchema() # Affiche le schéma du DataFrame pour comprendre les types de données.
+   - Affichez le schéma du DataFrame pour comprendre les types de données.
+   correction: df.printSchema() # Affiche le schéma du DataFrame pour comprendre les types de données.
+   - Affichez les statistiques descriptives pour les colonnes numériques.
+   correction: df.describe().show() # Affiche les statistiques descriptives pour les colonnes numériques.
+   - Affichez les statistiques descriptives pour les colonnes numériques, affichege vertical pour une meilleure lisibilité.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.
+   - Affichez les statistiques descriptives pour les colonnes numériques, affichege vertical pour une meilleure lisibilité et le temps d'exécution pour chaque colonne.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.
+    - Affichez les statistiques descriptives pour les colonnes numériques et le temps d'exécution pour chaque colonne, affichege vertical pour une meilleure lisibilité et le temps d'exécution pour chaque colonne.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.    
+    et le temps d'exécution pour chaque colonne.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.
+    correction: df.describe().show(vertical=True) # Affiche les statistiques descriptives pour les colonnes numériques en mode vertical.    
+
+   - Affichez les types de paiement et les Code tarifaires les plus fréquents.
+    correction: df.groupBy("payment_type").count().show() # Affiche les types de paiement les plus fréquents.
+   - Affichez les ID du fournisseur et les suppléments (nuit/pointe) et taxe fixe MTA.
+    correction: df.groupBy("VendorID").count().show() # Affiche les ID du fournisseur les plus fréquents.
+    correction: df.groupBy("extra", "mta_tax").count().show() # Affiche les suppléments (nuit/pointe) et taxe fixe MTA.
+   - Affichez les prix de la course basé sur le temps et la distance.
+    correction: df.groupBy("fare_amount").count().show() # Affiche les prix de la course basé sur le temps et la distance.
+   - Affichez le nombre de passagers (souvent saisi manuellement).
+    correction: df.groupBy("passenger_count").count().show() # Affiche le nombre de passagers.
+   - Affichez les suppléments pour les trajets vers les aéroports.
+    correction: df.groupBy("airport_fee").count().show() # Affiche les suppléments pour les trajets vers les aéroports.
+   - Affichez le montant total des péages.
+    correction: df.groupBy("tolls_amount").count().show() # Affiche le montant total des péages.
+   - Affichez le nombre de lignes et de colonnes du DataFrame. 
+       correction: df.count() # Affiche le nombre de lignes du DataFrame.
+        correction: len(df.columns) # Affiche le nombre de colonnes du DataFrame.   
+2. Visualisation des données :
+   - Utilisez des graphiques pour visualiser la distribution des types de paiement, des Code tarifaires, des ID du fournisseur, des suppléments, des prix de la course, du nombre de passagers, etc.
+   - Utilisez des histogrammes pour visualiser la distribution des distances de trajet, des montants de pourboire, des durées de trajet, etc.
+   - Utilisez des boîtes à moustaches pour visualiser les valeurs aberrantes dans les données.
+   - Utilisez des graphiques en barres pour comparer les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Utilisez des graphiques en nuages de points pour comparer les relations entre les variables numériques.
+   - Utilisez des graphiques en nuages de points pour comparer les relations entre les variables numériques.
+   - Utilisez des graphiques en nuages de points pour comparer les relations entre les variables numériques.    
+3. Filtrer les données :
+   - Filtrez les données pour se concentrer sur des sous-ensembles spécifiques (par exemple, les trajets payés en espèces ou par carte).
+   - Filtrez les données pour se concentrer sur des trajets avec des distances ou des montants de pourboire élevés.
+   - Filtrez les données pour se concentrer sur des trajets avec un nombre de passagers élevé.
+   - Filtrez les données pour se concentrer sur des trajets avec des suppléments spécifiques (par exemple, les trajets vers les aéroports).
+   - Filtrez les données pour se concentrer sur des trajets avec des Code tarifaires particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des types de paiement particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des ID du fournisseur particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des prix de la course particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des suppléments particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des montants de pourboire particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des distances particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des durées particulieres.
+   - Filtrez les données pour se concentrer sur des trajets avec des prix de la course particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des montants de pourboire particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des distances particulieres.
+   - Filtrez les données pour se concentrer sur des trajets avec des durées particulieres.
+   - Filtrez les données pour se concentrer sur des trajets avec des prix de la course particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des montants de pourboire particuliers.
+   - Filtrez les données pour se concentrer sur des trajets avec des distances particulieres.        
+4. Calculer des statistiques :
+   - Calculez des statistiques agrégées (par exemple, la moyenne, la médiane, le minimum, le maximum) pour les différentes variables (par exemple, les distances de trajet, les montants de pourboire, les durées de trajet).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).
+   - Calculez des statistiques agrégées pour les différentes catégories (par exemple, les types de paiement ou les Code tarifaires).            
+5. Identifier les valeurs aberrantes :
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+   - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).              
+    - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+    - Identifiez les valeurs aberrantes dans les données (par exemple, les trajets avec des distances ou des montants de pourboire extrêmement élevés).
+6. Identifier les tendances et les relations :
+   - Identifiez les tendances dans les données (par exemple, les variations saisonnières ou les tendances à long terme).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+   - Identifiez les relations entre les différentes variables (par exemple, la relation entre la distance de trajet et le montant du pourboire).
+
+
+
+
+
+"Quel est le trajet le plus long (trip_distance) enregistré dans ce dataset, et 
+pourquoi semble-t-il aberrant par rapport à la géographie de New York ?"
+
+# Trouver le trajet le plus long
+longest_trip = df.orderBy(df.trip_distance.desc()).first()
+# Afficher le trajet le plus long verticalement pour une meilleure lisibilité
+print("Trajet le plus long :")
+print(longest_trip) 
+# Trouver le trajet le plus long
+
+
+print("Détails du trajet le plus long :")
+df.orderBy(df.trip_distance.desc()).limit(1).show(vertical=True)
+
+
+# Trouver le trajet le plus long
+longest_trip = df.orderBy(df.trip_distance.desc()).first()
+
+# Afficher le trajet le plus long verticalement
+print("\n" + "="*40)
+print("DÉTAILS DU TRAJET LE PLUS LONG")
+print("="*40)
+
+# On transforme la Row en dictionnaire pour itérer dessus proprement
+longest_trip_dict = longest_trip.asDict()
+
+for column, value in longest_trip_dict.items():
+    print(f"{column:<25}: {value}")
+
+print("="*40)
+
+
+
+> df.orderBy(col("trip_distance").desc()).first()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'col' is not defined
+
+
+
+
+
+
+
+Afficher le schema du DataFrame:

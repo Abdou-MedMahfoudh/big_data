@@ -1,0 +1,19 @@
+<configuration>
+
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+    </property>
+
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///home/root/hadoop-data/namenode</value>
+    </property>
+
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///home/root/hadoop-data/datanode</value>
+    </property>
+
+</configuration>
+ 
